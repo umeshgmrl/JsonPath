@@ -122,11 +122,12 @@
             const child = value[key];
             const childPath = `${path}.${key}`;
 
-            const keyMatch = key.toLowerCase().includes(lowerTerm);
+            const keyMatch = key.toLowerCase().startsWith(lowerTerm);
+
             const valueMatch =
               child === null ||
               typeof child !== "object"
-                ? String(child).toLowerCase().includes(lowerTerm)
+                ? String(child).toLowerCase().startsWith(lowerTerm)
                 : false;
 
             if (keyMatch || valueMatch) {
